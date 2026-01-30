@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Grillska Örebro Esport</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<style>
+:root {
+  --red: #ff2e2e;
+  --dark: #050505;
+  --card: rgba(255,255,255,0.06);
+  --border: rgba(255,255,255,0.08);
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #1a1a1a, #000);
+  color: white;
+  overflow-x: hidden;
+}
+
+/* ===== STAR BACKGROUND ===== */
+#stars {
+  position: fixed;
+  inset: 0;
+  z-index: -5;
+  pointer-events: none;
+}
+
+/* ===== MOVING BACKGROUND ===== */
+.bg {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,46,46,0.15), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(255,46,46,0.12), transparent 40%);
+  animation: bgMove 18s linear infinite alternate;
+  z-index: -4;
+}
+
+@keyframes bgMove {
+  0% { transform: translate(0,0); }
+  100% { transform: translate(-60px, -40px); }
+}
+
+/* ===== HEAT GLOW ===== */
+.heat-glow {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    circle at bottom center,
+    rgba(255,80,0,0.2),
+    transparent 55%
+  );
+  pointer-events: none;
+  z-index: -3;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 18px 8%;
+  display: flex;
+  justify-content: space-between;
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(14px);
+  z-index: 1000;
+  transition: 0.3s;
+}
+
+nav.scrolled {
+  background: rgba(0,0,0,0.7);
+}
+
+nav span { color: var(--red); }
+
+/* HERO */
+.hero {
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 4.5rem;
+  letter-spacing: 4px;
+}
+
+.hero h1 span {
+  color: var(--red);
+  text-shadow: 0 0 35px var(--red);
+}
+
+.hero p {
+  margin-top: 15px;
+  opacity: 0.75;
+}
+
+/* SECTIONS */
+section {
+  padding: 120px 8% 100px;
+}
+
+.section-title {
+  font-size: 2.6rem;
+  margin-bottom: 60px;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 3px;
+  background: var(--red);
+  margin-top: 12px;
+}
+
+/* ROSTERS */
+.rosters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 45px;
+}
+
+.roster {
+  background: linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.02));
+  border: 1px solid var(--border);
+  padding: 35px;
+  position: relative;
+  overflow: hidden;
+  transform: translateY(40px);
+  opacity: 0;
+}
+
+.roster::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent, rgba(255,46,46,0.2), transparent);
+  opacity: 0;
+  transition: 0.4s;
+}
+
+.roster:hover::before {
+  opacity: 1;
+}
+
+.roster:hover {
+  transform: translateY(-10px) scale(1.01);
+  box-shadow: 0 0 45px rgba(255,46,46,0.35);
+}
+
+.roster h3 {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+}
+
+.sub {
+  font-size: 0.8rem;
+  opacity: 0.6;
+  margin-bottom: 15px;
+}
+
+.player {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+
+.player:last-child { border-bottom: none; }
+
+.role {
+  color: var(--red);
+  font-size: 0.85rem;
+}
+
+.coach {
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px dashed var(--border);
+}
+
+/* FOOTER */
+footer {
+  background: var(--dark);
+  text-align: center;
+  padding: 30px;
+  opacity: 0.6;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .hero h1 { font-size: 3rem; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+<div class="bg"></div>
+<div class="heat-glow"></div>
+
+<nav>
+  <h2>Grillska <span>Örebro</span></h2>
+</nav>
+
+<div class="hero">
+  <div>
+    <h1>Grillska <span>Örebro</span></h1>
+    <p>Counter-Strike 2 • School Esports • Sweden</p>
+  </div>
+</div>
+
+<section>
+  <h2 class="section-title">CS2 Rosters</h2>
+
+  <div class="rosters">
+    <div class="roster">
+      <h3>CS2 Main</h3>
+      <div class="sub">Primary competitive lineup</div>
+
+      <div class="player coach"><span>Ali</span><span class="role">Coach</span></div>
+      <div class="player"><span>Adamskii</span><span class="role">FrozenDahri</span></div>
+      <div class="player"><span>Olken</span><span class="role">SvartAPa</span></div>
+      <div class="player"><span>NST</span><span class="role">Akolisten</span></div>
+      <div class="player"><span>Linkan</span><span class="role">WashDemo</span></div>
+      <div class="player"><span>MånsterTeo</span><span class="role">Tjokkbollen</span></div>
+    </div>
+
+    <div class="roster">
+      <h3>CS2 Academy</h3>
+      <div class="sub">Development & Gymnasieligan</div>
+
+      <div class="player coach"><span>Ali</span><span class="role">Coach</span></div>
+      <div class="player"><span>Tåfixaren</span><span class="role">IGL</span></div>
+      <div class="player"><span>Shxrp</span><span class="role">IGL</span></div>
+      <div class="player"><span>Felix</span><span class="role">Entry / Anchor</span></div>
+      <div class="player"><span>Vap</span><span class="role">Runner</span></div>
+      <div class="player"><span>Agatooon</span><span class="role">Katar headset i gymnasieligan</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Grillska Örebro Esport
+</footer>
+
+<script>
+/* GSAP Animations */
+gsap.from(".hero h1", { y: -80, opacity: 0, duration: 1.2, ease: "power4.out" });
+gsap.from(".hero p", { y: 40, opacity: 0, delay: 0.4, duration: 1 });
+
+gsap.utils.toArray(".roster").forEach(card => {
+  gsap.to(card, {
+    scrollTrigger: {
+      trigger: card,
+      start: "top 85%",
+    },
+    opacity: 1,
+    y: 0,
+    duration: 0.8,
+    ease: "power3.out"
+  });
+});
+
+window.addEventListener("scroll", () => {
+  document.querySelector("nav").classList.toggle("scrolled", window.scrollY > 40);
+});
+
+/* STARS */
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+let stars = [];
+const STAR_COUNT = 140;
+
+function resize() {
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+}
+window.addEventListener("resize", resize);
+resize();
+
+for (let i = 0; i < STAR_COUNT; i++) {
+  stars.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 1.4 + 0.4,
+    s: Math.random() * 0.15 + 0.05,
+    a: Math.random() * 0.6 + 0.2
+  });
+}
+
+function animateStars() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  stars.forEach(star => {
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,255,255,${star.a})`;
+    ctx.fill();
+
+    star.y -= star.s;
+    star.x += star.s * 0.3;
+
+    if (star.y < 0 || star.x > canvas.width) {
+      star.y = canvas.height;
+      star.x = Math.random() * canvas.width;
+    }
+  });
+  requestAnimationFrame(animateStars);
+}
+animateStars();
+</script>
+
+</body>
+</html>
